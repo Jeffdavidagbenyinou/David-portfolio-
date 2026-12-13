@@ -461,5 +461,50 @@ document.addEventListener('DOMContentLoaded', () => {
 
     tryAutoplay();
   }
+/* =========================================
+   12. AGRANDISSEMENT DES BADGES
+========================================= */
+
+const badgeLightbox = document.getElementById('badgeLightbox');
+const badgeLightboxImage = document.getElementById('badgeLightboxImage');
+const badgeLightboxTitle = document.getElementById('badgeLightboxTitle');
+const badgeLightboxClose = document.getElementById('badgeLightboxClose');
+
+document.querySelectorAll('.badge-image-button').forEach(button => {
+
+  button.addEventListener('click', () => {
+
+    badgeLightboxImage.src = button.dataset.fullImage;
+    badgeLightboxImage.alt = button.dataset.imageTitle;
+    badgeLightboxTitle.textContent = button.dataset.imageTitle;
+
+    badgeLightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+
+    badgeLightboxClose.focus();
+  });
 
 });
+
+function closeBadgeLightbox() {
+  badgeLightbox.classList.remove('open');
+  badgeLightboxImage.src = '';
+  document.body.style.overflow = '';
+}
+
+badgeLightboxClose.addEventListener('click', closeBadgeLightbox);
+
+badgeLightbox.addEventListener('click', event => {
+  if (event.target === badgeLightbox) {
+    closeBadgeLightbox();
+  }
+});
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && badgeLightbox.classList.contains('open')) {
+    closeBadgeLightbox();
+  }
+});
+
+});
+
